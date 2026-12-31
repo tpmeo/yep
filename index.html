@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quỹ Tất Niên - YEP AE</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03)',
+            tab: '0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Smooth transition for interactive elements */
+    .smooth-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .smooth-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-xs tracking-tight shadow-sm shrink-0">
+          YEP
+        </div>
+        <h1 class="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight">
+          Quỹ Tất Niên - YEP AE
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 space-y-3.5">
+
+    <!-- Status / Offline Notice Banner -->
+    <div id="noticeBanner" class="hidden rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-all">
+      <p id="noticeText"></p>
+    </div>
+
+    <!-- 3 KPI Cards in 1 Horizontal Row (Mobile & Desktop) -->
+    <section aria-label="Tổng quan quỹ">
+      <div class="grid grid-cols-3 gap-2 sm:gap-3.5">
+        <!-- KPI 1: Tổng Thu -->
+        <div class="smooth-card bg-white border border-[#E2E8F0] rounded-xl p-2.5 sm:p-4 shadow-card">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-slate-500 truncate">Tổng Thu</span>
+          </div>
+          <p id="kpiTotalThu" class="text-[13px] sm:text-2xl font-bold text-emerald-600 tracking-tight tabular-nums truncate">0 ₫</p>
+        </div>
+
+        <!-- KPI 2: Tổng Chi -->
+        <div class="smooth-card bg-white border border-[#E2E8F0] rounded-xl p-2.5 sm:p-4 shadow-card">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-slate-500 truncate">Tổng Chi</span>
+          </div>
+          <p id="kpiTotalChi" class="text-[13px] sm:text-2xl font-bold text-rose-600 tracking-tight tabular-nums truncate">0 ₫</p>
+        </div>
+
+        <!-- KPI 3: Còn lại -->
+        <div class="smooth-card bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-800 rounded-xl p-2.5 sm:p-4 shadow-card">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-slate-300 truncate">Còn lại</span>
+          </div>
+          <p id="kpiBalance" class="text-[13px] sm:text-2xl font-bold text-amber-300 tracking-tight tabular-nums truncate">0 ₫</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs Switcher -->
+    <div class="flex items-center">
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 border border-slate-200 w-full sm:w-auto" role="tablist">
+        <button
+          id="tabThu"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="flex-1 sm:flex-none px-5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-[#0F172A] shadow-tab"
+        >
+          Thu (0/0)
+        </button>
+        <button
+          id="tabChi"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="flex-1 sm:flex-none px-6 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-[#0F172A]"
+        >
+          Chi
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab 1 Content: Thu -->
+    <section id="panelThu" class="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden shadow-card">
+      <!-- Status Filter Pills Only -->
+      <div class="px-3 py-2.5 sm:px-5 sm:py-3 border-b border-[#E2E8F0] bg-slate-50/60 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="statusFilters">
+          <button
+            type="button"
+            data-status="all"
+            class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white border border-slate-900 transition-all cursor-pointer"
+          >
+            Tất cả
+          </button>
+          <button
+            type="button"
+            data-status="paid"
+            class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-[#E2E8F0] hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all cursor-pointer"
+          >
+            Đã nộp 😊
+          </button>
+          <button
+            type="button"
+            data-status="unpaid"
+            class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-[#E2E8F0] hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition-all cursor-pointer"
+          >
+            Chưa nộp 😢
+          </button>
+        </div>
+        <p id="thuFilterCount" class="text-[11px] sm:text-xs font-medium text-slate-500 tabular-nums"></p>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden sm:block overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-[#E2E8F0] text-[11px] uppercase tracking-wider font-semibold text-slate-500">
+              <th class="py-3 px-5 w-16 text-center">STT</th>
+              <th class="py-3 px-5">Tên</th>
+              <th class="py-3 px-5 text-center w-40">Hãng</th>
+              <th class="py-3 px-5 text-right w-36">Số tiền</th>
+              <th class="py-3 px-5 text-center w-36">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="thuTableBody" class="divide-y divide-slate-100 text-sm">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile List Header & Rows (with dedicated Brand column) -->
+      <div class="sm:hidden">
+        <div class="grid grid-cols-[24px_1fr_1fr_1fr] gap-2 items-center px-3 py-2 bg-slate-50 border-b border-[#E2E8F0] text-[10px] uppercase tracking-wider font-semibold text-slate-500">
+          <div class="text-center">#</div>
+          <div>Tên</div>
+          <div class="text-center">Hãng</div>
+          <div class="text-right">Số tiền</div>
+        </div>
+        <div id="thuMobileList" class="divide-y divide-slate-100">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Empty state for Thu -->
+      <div id="thuEmptyState" class="hidden py-12 px-4 text-center">
+        <p class="text-sm font-medium text-slate-500">Không có thành viên nào trong mục này</p>
+      </div>
+    </section>
+
+    <!-- Tab 2 Content: Chi -->
+    <section id="panelChi" class="hidden bg-white border border-[#E2E8F0] rounded-xl overflow-hidden shadow-card">
+      <!-- Expenses Table -->
+      <div id="chiTableWrapper" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-[#E2E8F0] text-[11px] uppercase tracking-wider font-semibold text-slate-500">
+              <th class="py-3 px-4 sm:px-5 w-14 sm:w-16 text-center">STT</th>
+              <th class="py-3 px-4 sm:px-5">Khoản Chi</th>
+              <th class="py-3 px-4 sm:px-5 text-right w-32 sm:w-44">Tiền</th>
+            </tr>
+          </thead>
+          <tbody id="chiTableBody" class="divide-y divide-slate-100 text-sm">
+            <!-- Rendered by JS -->
+          </tbody>
+          <tfoot id="chiTableFoot" class="bg-rose-50/60 border-t border-rose-100">
+            <tr>
+              <td colspan="2" class="py-3.5 px-4 sm:px-5 text-sm font-bold text-slate-700 text-right">Tổng Chi</td>
+              <td id="chiFooterTotal" class="py-3.5 px-4 sm:px-5 text-sm sm:text-base font-bold text-rose-600 text-right whitespace-nowrap tabular-nums">0 ₫</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Empty State for Chi -->
+      <div id="chiEmptyState" class="hidden py-12 px-4 text-center">
+        <p class="text-sm font-medium text-slate-500">Chưa có khoản chi nào</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // CẤU HÌNH NGUỒN DỮ LIỆU GOOGLE SHEETS (CSV)
+    // =========================================================
+    const CSV_THU_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0uAIbzcmETQTS_ABOFwET6aZW4e8aH0N5OixXgMOJowHwq0Ap6GHuLllD-IrjjkI8SRyJODzFLXph/pub?gid=0&single=true&output=csv';
+    const CSV_CHI_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0uAIbzcmETQTS_ABOFwET6aZW4e8aH0N5OixXgMOJowHwq0Ap6GHuLllD-IrjjkI8SRyJODzFLXph/pub?gid=313076773&single=true&output=csv';
+
+    const STORAGE_KEY_DATA = 'yep_ae_fund_data_v1';
+
+    // Dữ liệu mẫu dự phòng (chỉ dùng khi offline và chưa có cache)
+    const FALLBACK_THU = [
+      { ten: 'Phúc', hang: 'Samsung', soTien: 500000 },
+      { ten: 'Huy', hang: 'Samsung', soTien: 0 }
+    ];
+    const FALLBACK_CHI = [];
+
+    // Trạng thái ứng dụng
+    const state = {
+      thuList: [],
+      chiList: [],
+      activeTab: 'thu',
+      statusFilter: 'all', // 'all' | 'paid' | 'unpaid'
+      isLoading: false
+    };
+
+    // =========================================================
+    // HÀM TIỆN ÍCH: PARSE CSV & ĐỊNH DẠNG TIỀN TỆ
+    // =========================================================
+    function parseCSV(text) {
+      if (!text || typeof text !== 'string') return [];
+      const rows = [];
+      let currentRow = [];
+      let currentField = '';
+      let insideQuotes = false;
+
+      const cleanText = text.replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const char = cleanText[i];
+        const nextChar = cleanText[i + 1];
+
+        if (insideQuotes) {
+          if (char === '"') {
+            if (nextChar === '"') {
+              currentField += '"';
+              i++;
+            } else {
+              insideQuotes = false;
+            }
+          } else {
+            currentField += char;
+          }
+        } else {
+          if (char === '"') {
+            insideQuotes = true;
+          } else if (char === ',') {
+            currentRow.push(currentField.trim());
+            currentField = '';
+          } else if (char === '\r' || char === '\n') {
+            if (char === '\r' && nextChar === '\n') i++;
+            currentRow.push(currentField.trim());
+            if (currentRow.some(cell => cell !== '')) {
+              rows.push(currentRow);
+            }
+            currentRow = [];
+            currentField = '';
+          } else {
+            currentField += char;
+          }
+        }
+      }
+
+      if (currentField !== '' || currentRow.length > 0) {
+        currentRow.push(currentField.trim());
+        if (currentRow.some(cell => cell !== '')) {
+          rows.push(currentRow);
+        }
+      }
+
+      return rows;
+    }
+
+    function parseCurrency(value) {
+      if (value === null || value === undefined) return 0;
+      const str = String(value).trim();
+      if (!str) return 0;
+      const cleaned = str.replace(/[^\d-]/g, '');
+      const num = parseInt(cleaned, 10);
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    function formatVND(amount) {
+      return new Intl.NumberFormat('vi-VN').format(amount || 0) + ' ₫';
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Tạo badge nhãn hàng nổi bật với màu thương hiệu đậm (solid high-contrast)
+    function getBrandBadgeHTML(brand, size = 'sm') {
+      const cleanBrand = String(brand || '').trim();
+      if (!cleanBrand) {
+        return `<span class="text-slate-300 text-xs">—</span>`;
+      }
+
+      const key = cleanBrand
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+
+      // Bảng màu thương hiệu đậm, tương phản cao
+      const brandPalette = {
+        samsung:    'bg-[#1428A0] text-white border-[#0f1f7a] shadow-sm',
+        lg:         'bg-[#A50034] text-white border-[#820028] shadow-sm',
+        panasonic:  'bg-[#0057B8] text-white border-[#004494] shadow-sm',
+        sony:       'bg-slate-900 text-white border-slate-950 shadow-sm',
+        daikin:     'bg-[#0082B3] text-white border-[#006890] shadow-sm',
+        casper:     'bg-[#0D9488] text-white border-[#0F766E] shadow-sm',
+        aqua:       'bg-[#0284C7] text-white border-[#0369A1] shadow-sm',
+        toshiba:    'bg-[#DC2626] text-white border-[#B91C1C] shadow-sm',
+        electrolux: 'bg-[#011E41] text-white border-[#00132a] shadow-sm',
+        sharp:      'bg-[#E60012] text-white border-[#b8000e] shadow-sm',
+        funiki:     'bg-[#16A34A] text-white border-[#15803D] shadow-sm',
+        tcl:        'bg-[#C8102E] text-white border-[#9e0c24] shadow-sm',
+        hisense:    'bg-[#00A896] text-white border-[#008778] shadow-sm',
+        xiaomi:     'bg-[#EA580C] text-white border-[#C2410C] shadow-sm',
+        apple:      'bg-zinc-900 text-white border-zinc-950 shadow-sm',
+        midea:      'bg-[#0077C8] text-white border-[#005fa0] shadow-sm',
+        gree:       'bg-[#1D4ED8] text-white border-[#1E40AF] shadow-sm',
+        sanyo:      'bg-[#B91C1C] text-white border-[#991B1B] shadow-sm',
+        hitachi:    'bg-[#991B1B] text-white border-[#7F1D1D] shadow-sm',
+        mitsubishi: 'bg-[#BE123C] text-white border-[#9F1239] shadow-sm'
+      };
+
+      let colorClass = null;
+      for (const [k, cls] of Object.entries(brandPalette)) {
+        if (key.includes(k)) {
+          colorClass = cls;
+          break;
+        }
+      }
+
+      // Tự động sinh màu đậm ổn định cho các hãng khác
+      if (!colorClass) {
+        const fallbackPalette = [
+          'bg-indigo-700 text-white border-indigo-800 shadow-sm',
+          'bg-violet-700 text-white border-violet-800 shadow-sm',
+          'bg-blue-700 text-white border-blue-800 shadow-sm',
+          'bg-cyan-700 text-white border-cyan-800 shadow-sm',
+          'bg-teal-700 text-white border-teal-800 shadow-sm',
+          'bg-emerald-700 text-white border-emerald-800 shadow-sm',
+          'bg-amber-600 text-white border-amber-700 shadow-sm',
+          'bg-orange-600 text-white border-orange-700 shadow-sm',
+          'bg-rose-700 text-white border-rose-800 shadow-sm',
+          'bg-fuchsia-700 text-white border-fuchsia-800 shadow-sm'
+        ];
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) {
+          hash = key.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        colorClass = fallbackPalette[Math.abs(hash) % fallbackPalette.length];
+      }
+
+      const sizeClass = size === 'sm'
+        ? 'px-2.5 py-0.5 text-[10px]'
+        : 'px-3 py-1 text-[11px]';
+
+      return `<span class="inline-flex items-center rounded-md border font-extrabold uppercase tracking-wider leading-tight whitespace-nowrap ${sizeClass} ${colorClass}">${escapeHTML(cleanBrand)}</span>`;
+    }
+
+    function findColumnIndex(headers, keywords, fallbackIndex) {
+      const normalized = headers.map(h =>
+        h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
+      );
+      for (const kw of keywords) {
+        const idx = normalized.findIndex(h => h.includes(kw));
+        if (idx !== -1) return idx;
+      }
+      return fallbackIndex;
+    }
+
+    function mapThuRows(rows) {
+      if (rows.length <= 1) return [];
+      const headers = rows[0];
+      const idxTen = findColumnIndex(headers, ['ten', 'ho ten', 'name', 'thanh vien'], 0);
+      const idxHang = findColumnIndex(headers, ['hang', 'brand', 'team', 'nhom'], 1);
+      const idxTien = findColumnIndex(headers, ['so tien', 'tien', 'amount', 'nop'], 2);
+
+      return rows.slice(1)
+        .map(row => ({
+          ten: (row[idxTen] || '').trim(),
+          hang: (row[idxHang] || '').trim(),
+          soTien: parseCurrency(row[idxTien])
+        }))
+        .filter(item => item.ten !== '');
+    }
+
+    function mapChiRows(rows) {
+      if (rows.length <= 1) return [];
+      const headers = rows[0];
+      const idxKhoanChi = findColumnIndex(headers, ['khoan chi', 'noi dung', 'hang muc', 'chi', 'ten'], 0);
+      const idxTien = findColumnIndex(headers, ['tien', 'so tien', 'amount', 'gia'], 1);
+
+      return rows.slice(1)
+        .map(row => ({
+          khoanChi: (row[idxKhoanChi] || '').trim(),
+          soTien: parseCurrency(row[idxTien])
+        }))
+        .filter(item => item.khoanChi !== '' || item.soTien > 0);
+    }
+
+    // =========================================================
+    // THÔNG BÁO (OFFLINE / CACHE)
+    // =========================================================
+    function showNotice(message) {
+      const banner = document.getElementById('noticeBanner');
+      const text = document.getElementById('noticeText');
+      banner.className = 'rounded-xl border border-amber-200 bg-amber-50 text-amber-800 px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-all';
+      text.textContent = message;
+    }
+
+    function hideNotice() {
+      document.getElementById('noticeBanner').classList.add('hidden');
+    }
+
+    // =========================================================
+    // TẢI DỮ LIỆU TỪ GOOGLE SHEETS
+    // =========================================================
+    async function fetchSheetData() {
+      if (state.isLoading) return;
+      state.isLoading = true;
+      const cacheBust = `&_t=${Date.now()}`;
+
+      try {
+        const [resThu, resChi] = await Promise.all([
+          fetch(CSV_THU_URL + cacheBust, { cache: 'no-store' }),
+          fetch(CSV_CHI_URL + cacheBust, { cache: 'no-store' })
+        ]);
+
+        if (!resThu.ok || !resChi.ok) {
+          throw new Error('Không thể kết nối đến Google Sheets.');
+        }
+
+        const [textThu, textChi] = await Promise.all([
+          resThu.text(),
+          resChi.text()
+        ]);
+
+        state.thuList = mapThuRows(parseCSV(textThu));
+        state.chiList = mapChiRows(parseCSV(textChi));
+
+        try {
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify({
+            thuList: state.thuList,
+            chiList: state.chiList
+          }));
+        } catch (e) {
+          console.warn('Không thể lưu localStorage:', e);
+        }
+
+        hideNotice();
+        renderAll();
+      } catch (err) {
+        console.error('Lỗi tải dữ liệu:', err);
+        loadFromFallbackOrCache();
+      } finally {
+        state.isLoading = false;
+      }
+    }
+
+    function loadFromFallbackOrCache() {
+      try {
+        const cached = localStorage.getItem(STORAGE_KEY_DATA);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          state.thuList = parsed.thuList || [];
+          state.chiList = parsed.chiList || [];
+          showNotice('Đang hiển thị dữ liệu đã lưu trên thiết bị do chưa thể kết nối mạng.');
+          renderAll();
+          return;
+        }
+      } catch (e) {
+        console.warn('Lỗi đọc localStorage:', e);
+      }
+
+      state.thuList = [...FALLBACK_THU];
+      state.chiList = [...FALLBACK_CHI];
+      showNotice('Chưa thể kết nối tới Google Sheets. Đang hiển thị dữ liệu mẫu dự phòng.');
+      renderAll();
+    }
+
+    // =========================================================
+    // RENDER GIAO DIỆN
+    // =========================================================
+    function renderKPIs() {
+      const totalThu = state.thuList.reduce((sum, item) => sum + (item.soTien > 0 ? item.soTien : 0), 0);
+      const totalChi = state.chiList.reduce((sum, item) => sum + (item.soTien > 0 ? item.soTien : 0), 0);
+      const balance = totalThu - totalChi;
+      const totalMembers = state.thuList.length;
+      const paidMembers = state.thuList.filter(item => item.soTien > 0).length;
+
+      document.getElementById('kpiTotalThu').textContent = formatVND(totalThu);
+      document.getElementById('kpiTotalChi').textContent = formatVND(totalChi);
+      document.getElementById('kpiBalance').textContent = formatVND(balance);
+
+      // Cập nhật tiêu đề động Tab 1: Thu (đã nộp/tổng)
+      document.getElementById('tabThu').textContent = `Thu (${paidMembers}/${totalMembers})`;
+    }
+
+    function getFilteredThu() {
+      return state.thuList.filter(item => {
+        const isPaid = item.soTien > 0;
+        if (state.statusFilter === 'paid' && !isPaid) return false;
+        if (state.statusFilter === 'unpaid' && isPaid) return false;
+        return true;
+      });
+    }
+
+    function renderThu() {
+      const filtered = getFilteredThu();
+      const tbody = document.getElementById('thuTableBody');
+      const mobileList = document.getElementById('thuMobileList');
+      const emptyState = document.getElementById('thuEmptyState');
+      const countLabel = document.getElementById('thuFilterCount');
+
+      countLabel.textContent = `${filtered.length}/${state.thuList.length}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      // Desktop Table
+      tbody.innerHTML = filtered.map((item, index) => {
+        const isPaid = item.soTien > 0;
+        const statusBadge = isPaid
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+               Đã nộp 😊
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+               Chưa nộp 😢
+             </span>`;
+
+        const brandBadge = getBrandBadgeHTML(item.hang, 'md');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-5 text-center">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold border border-slate-200/80 tabular-nums">${index + 1}</span>
+            </td>
+            <td class="py-3 px-5 text-[16px] font-extrabold text-slate-900 tracking-tight">${escapeHTML(item.ten)}</td>
+            <td class="py-3 px-5 text-center">${brandBadge}</td>
+            <td class="py-3 px-5 text-right font-bold tabular-nums whitespace-nowrap ${isPaid ? 'text-emerald-600' : 'text-rose-500 text-xs'}">
+              ${isPaid ? formatVND(item.soTien) : 'Chưa nộp'}
+            </td>
+            <td class="py-3 px-5 text-center">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Mobile Rows (with dedicated Brand column)
+      mobileList.innerHTML = filtered.map((item, index) => {
+        const isPaid = item.soTien > 0;
+        return `
+          <div class="grid grid-cols-[24px_1fr_1fr_1fr] gap-2 items-center px-3 py-2.5 hover:bg-slate-50/70 transition-colors">
+            <span class="inline-flex items-center justify-center w-5 h-5 mx-auto rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200/80 tabular-nums">${index + 1}</span>
+            <div class="min-w-0">
+              <p class="font-extrabold text-[15px] text-slate-900 tracking-tight truncate">${escapeHTML(item.ten)}</p>
+            </div>
+            <div class="flex justify-center">
+              ${item.hang ? getBrandBadgeHTML(item.hang, 'sm') : '<span class="text-slate-300 text-xs">—</span>'}
+            </div>
+            <div class="text-right">
+              <p class="font-bold tabular-nums whitespace-nowrap ${isPaid ? 'text-[13px] text-emerald-600' : 'text-[11px] text-rose-500'}">
+                ${isPaid ? formatVND(item.soTien) : 'Chưa nộp'}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChi() {
+      const tableWrapper = document.getElementById('chiTableWrapper');
+      const tbody = document.getElementById('chiTableBody');
+      const footerTotal = document.getElementById('chiFooterTotal');
+      const emptyState = document.getElementById('chiEmptyState');
+
+      if (state.chiList.length === 0) {
+        tableWrapper.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tableWrapper.classList.remove('hidden');
+
+      const totalChi = state.chiList.reduce((sum, item) => sum + (item.soTien > 0 ? item.soTien : 0), 0);
+
+      tbody.innerHTML = state.chiList.map((item, index) => `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3 px-4 sm:px-5 text-center">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold border border-slate-200/80 tabular-nums">${index + 1}</span>
+          </td>
+          <td class="py-3 px-4 sm:px-5 font-medium text-[#0F172A]">${escapeHTML(item.khoanChi)}</td>
+          <td class="py-3 px-4 sm:px-5 text-right font-bold tabular-nums text-rose-600 whitespace-nowrap">${formatVND(item.soTien)}</td>
+        </tr>
+      `).join('');
+
+      footerTotal.textContent = formatVND(totalChi);
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderThu();
+      renderChi();
+    }
+
+    // =========================================================
+    // SỰ KIỆN TƯƠNG TÁC (TABS & BỘ LỌC TRẠNG THÁI)
+    // =========================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const tabThu = document.getElementById('tabThu');
+      const tabChi = document.getElementById('tabChi');
+      const panelThu = document.getElementById('panelThu');
+      const panelChi = document.getElementById('panelChi');
+
+      const activeClass = 'flex-1 sm:flex-none px-5 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-[#0F172A] shadow-tab';
+      const inactiveClass = 'flex-1 sm:flex-none px-6 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-[#0F172A]';
+
+      if (tab === 'thu') {
+        tabThu.className = activeClass;
+        tabThu.setAttribute('aria-selected', 'true');
+        tabChi.className = inactiveClass;
+        tabChi.setAttribute('aria-selected', 'false');
+        panelThu.classList.remove('hidden');
+        panelChi.classList.add('hidden');
+      } else {
+        tabChi.className = activeClass;
+        tabChi.setAttribute('aria-selected', 'true');
+        tabThu.className = inactiveClass;
+        tabThu.setAttribute('aria-selected', 'false');
+        panelChi.classList.remove('hidden');
+        panelThu.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('tabThu').addEventListener('click', () => switchTab('thu'));
+    document.getElementById('tabChi').addEventListener('click', () => switchTab('chi'));
+
+    document.querySelectorAll('.status-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.statusFilter = btn.dataset.status;
+
+        document.querySelectorAll('.status-pill').forEach(b => {
+          b.className = 'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-[#E2E8F0] hover:bg-slate-100 transition-all cursor-pointer';
+        });
+
+        if (state.statusFilter === 'paid') {
+          btn.className = 'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white border border-emerald-600 shadow-sm transition-all cursor-pointer';
+        } else if (state.statusFilter === 'unpaid') {
+          btn.className = 'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-600 text-white border border-rose-600 shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className = 'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white border border-slate-900 shadow-sm transition-all cursor-pointer';
+        }
+
+        renderThu();
+      });
+    });
+
+    // Khởi chạy tải dữ liệu khi mở trang
+    window.addEventListener('DOMContentLoaded', fetchSheetData);
+
+    // Tự động cập nhật dữ liệu mỗi 30 giây (chỉ chạy khi tab đang mở)
+    setInterval(() => {
+      if (!document.hidden) {
+        fetchSheetData();
+      }
+    }, 30000);
+
+    // Tự động cập nhật ngay khi người dùng quay lại tab/ứng dụng
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        fetchSheetData();
+      }
+    });
+  </script>
+</body>
+</html>
